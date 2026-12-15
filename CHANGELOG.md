@@ -7,6 +7,12 @@ This changelog only contains the changes that are unreleased. For changes for in
 
 ### New Features
 
+- Add Crimson and Midnight (OLED black) themes
+- Add Java parameter presets (balanced, low latency, low memory, ZGC) to the Java settings
+- Add quick open buttons for mods, saves, screenshots, logs and crash reports folders on instances
+
 ### Fixes
 
 ### Misc
+
+- Improve default JVM flags, set an initial heap size on launch and raise default concurrent downloads to 12
