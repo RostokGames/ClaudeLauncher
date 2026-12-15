@@ -121,7 +121,7 @@ public class Settings {
     public Map<String, String> environmentVariables = new HashMap<>();
 
     // Network
-    public int concurrentConnections = 8;
+    public int concurrentConnections = 12;
     public int connectionTimeout = 60;
     public String modrinthApiKey = null;
     public boolean enableProxy = false;

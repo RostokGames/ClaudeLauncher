@@ -47,6 +47,7 @@ import javax.swing.text.DocumentFilter;
 
 import org.mini2Dx.gettext.GetText;
 
+import com.atlauncher.constants.Constants;
 import com.atlauncher.App;
 import com.atlauncher.builders.HTMLBuilder;
 import com.atlauncher.constants.UIConstants;
@@ -377,7 +378,32 @@ public class JavaSettingsTab extends AbstractSettingsTab {
         javaParametersPanel.add(javaParametersScrollPane);
         javaParametersPanel.add(Box.createHorizontalStrut(5));
 
+        String[][] javaParamPresets = {
+            {GetText.tr("Presets"), ""},
+            {GetText.tr("Balanced (default)"), Constants.DEFAULT_JAVA_PARAMETERS},
+            {GetText.tr("Low latency (fewer stutters)"),
+                "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=30 -XX:G1HeapRegionSize=16M -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC -XX:+PerfDisableSharedMem"},
+            {GetText.tr("Low memory PC"),
+                "-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1HeapRegionSize=8M -XX:+DisableExplicitGC -XX:+PerfDisableSharedMem"},
+            {GetText.tr("ZGC (Java 17+, lots of RAM)"),
+                "-XX:+UseZGC -XX:+DisableExplicitGC -XX:+PerfDisableSharedMem"}
+        };
+        JComboBox<String> javaParametersPresets = new JComboBox<>();
+        for (String[] preset : javaParamPresets) {
+            javaParametersPresets.addItem(preset[0]);
+        }
+        javaParametersPresets.addActionListener(e -> {
+            int index = javaParametersPresets.getSelectedIndex();
+            if (index > 0) {
+                javaParameters.setText(javaParamPresets[index][1]);
+                viewModel.setJavaParams(javaParamPresets[index][1]);
+                javaParametersPresets.setSelectedIndex(0);
+            }
+        });
+
         Box paramsResetBox = Box.createVerticalBox();
+        paramsResetBox.add(javaParametersPresets);
+        paramsResetBox.add(Box.createVerticalStrut(5));
         paramsResetBox.add(javaParametersResetButton);
         paramsResetBox.add(Box.createVerticalGlue());
         paramsResetBox.add(javaParamChecker, gbc);

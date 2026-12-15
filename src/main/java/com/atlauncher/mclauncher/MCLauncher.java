@@ -292,14 +292,22 @@ public class MCLauncher {
         }
         arguments.add(path);
 
+        int heapMax;
         if (OS.getMaximumRam() != 0 && maximumMemory < instance.getMemory()) {
             if ((OS.getMaximumRam() / 2) < instance.getMemory()) {
-                arguments.add("-Xmx" + maximumMemory + "M");
+                heapMax = maximumMemory;
             } else {
-                arguments.add("-Xmx" + instance.getMemory() + "M");
+                heapMax = instance.getMemory();
             }
         } else {
-            arguments.add("-Xmx" + maximumMemory + "M");
+            heapMax = maximumMemory;
+        }
+        arguments.add("-Xmx" + heapMax + "M");
+
+        // start with a larger heap so the JVM doesn't constantly resize it (and stutter) while loading,
+        // unless the user has set their own initial heap size
+        if (heapMax >= 2048 && !javaArguments.contains("-Xms")) {
+            arguments.add("-Xms" + Math.max(1024, heapMax / 2) + "M");
         }
 
         if (OS.getMaximumRam() != 0 && permGen < instance.getPermGen()

@@ -80,6 +80,11 @@ public class InstanceCard extends CollapsiblePanel {
     private final JPopupMenu openPopupMenu = new JPopupMenu();
     private final JMenuItem openResourceMenuItem = new JMenuItem(GetText.tr("Open Resources"));
     private final JMenuItem openInstanceJsonMenuItem = new JMenuItem(GetText.tr("Open instance.json"));
+    private final JMenuItem openModsMenuItem = new JMenuItem(GetText.tr("Open Mods Folder"));
+    private final JMenuItem openSavesMenuItem = new JMenuItem(GetText.tr("Open Saves Folder"));
+    private final JMenuItem openScreenshotsMenuItem = new JMenuItem(GetText.tr("Open Screenshots Folder"));
+    private final JMenuItem openLogsMenuItem = new JMenuItem(GetText.tr("Open Logs Folder"));
+    private final JMenuItem openCrashReportsMenuItem = new JMenuItem(GetText.tr("Open Crash Reports Folder"));
     private final DropDownButton openButton = new DropDownButton(GetText.tr("Open Folder"), openPopupMenu, true,
             new MouseAdapter() {
                 @Override
@@ -270,7 +275,29 @@ public class InstanceCard extends CollapsiblePanel {
         playPopupMenu.add(playOfflinePlayMenuItem);
     }
 
+    private void openInstanceSubfolder(String name) {
+        java.nio.file.Path folder = instance.getRoot().resolve(name);
+        OS.openFileExplorer(java.nio.file.Files.isDirectory(folder) ? folder : instance.getRoot());
+    }
+
     private void setupOpenPopupMenus() {
+        openModsMenuItem.addActionListener(e -> openInstanceSubfolder("mods"));
+        openPopupMenu.add(openModsMenuItem);
+
+        openSavesMenuItem.addActionListener(e -> openInstanceSubfolder("saves"));
+        openPopupMenu.add(openSavesMenuItem);
+
+        openScreenshotsMenuItem.addActionListener(e -> openInstanceSubfolder("screenshots"));
+        openPopupMenu.add(openScreenshotsMenuItem);
+
+        openLogsMenuItem.addActionListener(e -> openInstanceSubfolder("logs"));
+        openPopupMenu.add(openLogsMenuItem);
+
+        openCrashReportsMenuItem.addActionListener(e -> openInstanceSubfolder("crash-reports"));
+        openPopupMenu.add(openCrashReportsMenuItem);
+
+        openPopupMenu.addSeparator();
+
         openResourceMenuItem.addActionListener(e -> {
             DialogManager.okDialog().setTitle(GetText.tr("Reminder"))
                     .setContent(GetText.tr("You may not distribute ANY resources."))
@@ -715,6 +742,11 @@ public class InstanceCard extends CollapsiblePanel {
         this.openButton.setText(GetText.tr("Open Folder"));
         this.openResourceMenuItem.setText(GetText.tr("Open Resources"));
         this.openInstanceJsonMenuItem.setText(GetText.tr("Open instance.json"));
+        this.openModsMenuItem.setText(GetText.tr("Open Mods Folder"));
+        this.openSavesMenuItem.setText(GetText.tr("Open Saves Folder"));
+        this.openScreenshotsMenuItem.setText(GetText.tr("Open Screenshots Folder"));
+        this.openLogsMenuItem.setText(GetText.tr("Open Logs Folder"));
+        this.openCrashReportsMenuItem.setText(GetText.tr("Open Crash Reports Folder"));
         this.settingsButton.setText(GetText.tr("Settings"));
 
         this.normalBackupMenuItem.setText(GetText.tr("Normal Backup"));
