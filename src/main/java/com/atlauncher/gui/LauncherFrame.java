@@ -51,7 +51,7 @@ import com.atlauncher.gui.tabs.ServersTab;
 import com.atlauncher.gui.tabs.SettingsTab;
 import com.atlauncher.gui.tabs.Tab;
 import com.atlauncher.gui.tabs.accounts.AccountsTab;
-import com.atlauncher.gui.tabs.news.NewsTab;
+import com.atlauncher.gui.tabs.HomeTab;
 import com.atlauncher.gui.tabs.tools.ToolsTab;
 import com.atlauncher.managers.AccountManager;
 import com.atlauncher.managers.LogManager;
@@ -71,7 +71,7 @@ public final class LauncherFrame extends JFrame implements RelocalizationListene
         LogManager.info("*(Not Actually)");
 
         App.launcher.setParentFrame(this);
-        setTitle(Constants.LAUNCHER_NAME);
+        setTitle("ClaudeLauncher");
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setResizable(true);
         setLayout(new BorderLayout());
@@ -172,8 +172,8 @@ public final class LauncherFrame extends JFrame implements RelocalizationListene
         tabbedPane.setName("mainTabs");
 
         PerformanceManager.start("newsTab");
-        NewsTab newsTab = new NewsTab();
-        this.tabs.put(UIConstants.LAUNCHER_NEWS_TAB, newsTab);
+        HomeTab homeTab = new HomeTab();
+        this.tabs.put(UIConstants.LAUNCHER_NEWS_TAB, homeTab);
         PerformanceManager.end("newsTab");
 
         PerformanceManager.start("createPackTab");

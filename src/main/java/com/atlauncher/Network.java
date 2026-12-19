@@ -70,11 +70,21 @@ public final class Network {
             OS.getInstallMethod().toString(),
             Constants.LAUNCHER_WEBSITE);
 
+    private static okhttp3.Dispatcher newDispatcher() {
+        okhttp3.Dispatcher dispatcher = new okhttp3.Dispatcher();
+        dispatcher.setMaxRequests(128);
+        dispatcher.setMaxRequestsPerHost(64);
+        return dispatcher;
+    }
+
     static {
         Logger.getLogger(OkHttpClient.class.getName()).setLevel(Level.FINEST);
 
         OkHttpClient baseClient = new OkHttpClient.Builder()
                 .protocols(Collections.singletonList(Protocol.HTTP_1_1))
+                // keep plenty of warm connections so parallel downloads don't keep redoing TLS handshakes
+                .connectionPool(new okhttp3.ConnectionPool(64, 5, TimeUnit.MINUTES))
+                .dispatcher(newDispatcher())
                 .addNetworkInterceptor(new UserAgentInterceptor())
                 .addInterceptor(new DebugLoggingInterceptor())
                 .addNetworkInterceptor(new ErrorReportingInterceptor())
