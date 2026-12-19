@@ -162,7 +162,6 @@ public class GeneralSettingsViewModel implements SettingsListener {
         if (themes == null)
             themes = Arrays.asList(
                     new LauncherTheme("com.atlauncher.themes.Dark", "ATLauncher Dark (default)"),
-                    new LauncherTheme("com.atlauncher.themes.Crimson", "Crimson"),
                     new LauncherTheme("com.atlauncher.themes.Midnight", "Midnight (OLED black)"),
                     new LauncherTheme("com.atlauncher.themes.Light", "ATLauncher Light"),
                     new LauncherTheme("com.atlauncher.themes.MonokaiPro", "Monokai Pro"),
